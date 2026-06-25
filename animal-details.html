@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Animal Details - Wild Sanctuary</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Top Navigation Bar Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            box-sizing: border-box;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.2); /* Slight tint for readability */
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #4caf50;
+        }
+
+        .nav-login-btn {
+            border: 1px solid white;
+            padding: 8px 25px;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav-login-btn:hover {
+            background: white;
+            color: black;
+        }
+
+        /* Existing Grid Styles */
+        .content-area {
+            margin-top: 120px; /* Space for the fixed header */
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .nav-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid #2e7d32;
+            color: #1b5e20;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-card:hover {
+            background: #2e7d32;
+            color: white;
+        }
+        .logout-btn {
+            background-color: #d32f2f !important;
+            margin-top: 20px;
+            width: 100%;
+        }
+    </style>
+    
+    <style>
+        /* Keeping your requested styles */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 50px; box-sizing: border-box; z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+        }
+        .logo { font-size: 24px; font-weight: bold; color: white; text-decoration: none; }
+        nav ul { display: flex; list-style: none; gap: 30px; margin: 0; padding: 0; }
+        nav ul li a { color: white; text-decoration: none; font-weight: 500; }
+        
+        body { 
+            font-family: sans-serif; 
+            background: #1a1a1a; 
+            color: white; 
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            margin: 0;
+        }
+
+        .container { 
+            margin-top: 120px; 
+            width: 90%; 
+            max-width: 800px; 
+            text-align: center; 
+            background: rgba(255,255,255,0.1); 
+            padding: 40px; 
+            border-radius: 20px; 
+            box-sizing: border-box;
+        }
+        
+        #detailImage { 
+            width: 100%; 
+            max-height: 450px; 
+            object-fit: cover; 
+            border-radius: 15px; 
+            border: 2px solid #4caf50; 
+            display: block;
+            margin: 20px 0;
+        }
+        
+        .info-text { margin-top: 20px; text-align: left; line-height: 1.6; font-size: 18px; }
+        h2 { color: #4caf50; font-size: 32px; margin-bottom: 10px; }
+        button { margin-top: 30px; background: #2e7d32; color: white; border: none; padding: 10px 30px; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">Wild Sanctuary</a>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2 id="animalTitle">Wildlife Discovery</h2>
+        <img id="detailImage" src="" alt="Select an animal from gallery">
+        <div class="info-text" id="animalDescription">
+            Please go back to the gallery and click on an animal to see the details.
+        </div>
+        <button onclick="window.location.href='gallery.html'">Back to Gallery</button>
+    </div>
+
+    <script>
+        const animalData = {
+            lion: {
+                title: "Royal Lion (Panthera leo)",
+                img: "royal lion.jpg",
+                desc: "The Lion is known as the King of the Jungle. In our sanctuary, they reside in the high-grass savannah plains of the North. \n\nKey Facts: \n• Social Structure: Unlike other cats, lions are highly social and live in 'prides' led by dominant males. \n• Behavior: They spend nearly 20 hours a day resting to conserve energy for twilight hunts. \n• Diet: They primarily hunt large ungulates like wildebeest and zebras. \n• Communication: A lion's roar can be heard from up to 8 kilometers away."
+            },
+            tiger: {
+                title: "Bengal Tiger (Panthera tigeris)",
+                img: "bengal tiger.jpg",
+                desc: "The Bengal Tiger is our sanctuary's pride and an umbrella species for conservation. \n\nKey Facts: \n• Habitat: They prefer the dense Sal forests of Zone A and mangrove swamps where they can utilize camouflage. \n• Solitary Hunters: Tigers are ambush predators, relying on stealth and immense strength rather than speed. \n• Swimming: Unlike most domestic cats, tigers are excellent swimmers and often soak in water holes to cool off. \n• Unique Pattern: No two tigers have the same stripe pattern, much like human fingerprints."
+            },
+            elephant: {
+                title: "Asian Elephant (Elephas maximus)",
+                img: "Asian Elephant.jpg",
+                desc: "Highly intelligent and social, our Asian Elephants are the 'Engineers of the Forest.' \n\nKey Facts: \n• Migration: They move through the migratory corridors of Zone B following seasonal water availability. \n• Communication: They use infrasound (low-frequency sound) to communicate over long distances through the ground. \n• Diet: An adult can consume up to 150kg of vegetation in a single day. \n• Memory: Known for their exceptional memory, matriarchs lead herds to ancestral watering holes during droughts."
+            },
+            leopard: {
+                title: "Indian Leopard (Panthera pardus)",
+                img: "Leopard.jpg",
+                desc: "The leopard is the most elusive and adaptable big cat in the sanctuary. \n\nKey Facts: \n• Stealth: Known as the 'ghost of the forest,' they are incredibly difficult to spot during the day. \n• Climbing: They are the strongest climbers among big cats, often dragging heavy prey up into trees to protect it from scavengers. \n• Adaptability: They can thrive in various habitats, from rocky outcrops to dense tropical undergrowth. \n• Nocturnal: They are most active during the night, utilizing exceptional night vision."
+            },
+            deer: {
+                title: "Spotted Deer (Axis axis)",
+                img: "Spotted Deer.jpg",
+                desc: "Also known as the Chital, these beautiful deer are the lifeblood of the sanctuary's ecosystem. \n\nKey Facts: \n• Appearance: They retain their white spots throughout their adult life, which helps them blend into dappled sunlight. \n• Symbiotic Relationship: They are often seen near Langur monkeys; the monkeys drop fruits from trees, and the deer alert the monkeys to ground predators. \n• Herd Dynamics: They live in large herds for safety, often numbering over 50 individuals in open meadows. \n• Breeding: They are prolific breeders, ensuring a steady food source for the sanctuary's apex predators."
+            },
+            birds: {
+                title: "Exotic Birds & Migrants",
+                img: "Exotic Birds.jpg",
+                desc: "From the Great Indian Hornbill to colorful Kingfishers, Zone D is an avian paradise. \n\nKey Facts: \n• Migration: During the winter (Nov-Feb), the wetlands host thousands of Siberian Cranes and Bar-headed Geese. \n• Diversity: Over 300 species of resident and migratory birds have been recorded within the sanctuary boundaries. \n• Indicator Species: The presence of diverse birdlife indicates a healthy, unpolluted water ecosystem. \n• Nesting: The sanctuary provides critical nesting grounds for endangered vultures and raptors."
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const animalKey = params.get('animal') || params.get('name');
+
+        if(animalKey && animalData[animalKey]) {
+            document.getElementById('animalTitle').innerText = animalData[animalKey].title;
+            document.getElementById('detailImage').src = animalData[animalKey].img;
+            document.getElementById('detailImage').alt = animalData[animalKey].title;
+            // Use innerHTML or replace \n with <br> to preserve the list formatting
+            document.getElementById('animalDescription').innerHTML = animalData[animalKey].desc.replace(/\n/g, '<br>');
+        } else {
+            document.getElementById('animalTitle').innerText = "Not Found";
+            document.getElementById('animalDescription').innerText = "We couldn't find that animal. Please return to the gallery.";
+        }
+    </script>
+</body>
+</html>

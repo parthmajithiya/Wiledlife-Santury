@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Top Navigation Bar Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            box-sizing: border-box;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.2); /* Slight tint for readability */
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #4caf50;
+        }
+
+        .nav-login-btn {
+            border: 1px solid white;
+            padding: 8px 25px;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav-login-btn:hover {
+            background: white;
+            color: black;
+        }
+
+        /* Existing Grid Styles */
+        .content-area {
+            margin-top: 120px; /* Space for the fixed header */
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .nav-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid #2e7d32;
+            color: #1b5e20;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-card:hover {
+            background: #2e7d32;
+            color: white;
+        }
+        .logout-btn {
+            background-color: #d32f2f !important;
+            margin-top: 20px;
+            width: 100%;
+        }
+    </style>
+    
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">Wild Sanctuary</a>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        
+    </header>
+
+
+    <div class="container">
+        <h2>Contact Us</h2>
+        <div class="notes" style="text-align: center;">
+            <p><strong>📍 Location:</strong> Forest Range, Deep Jungle Road</p>
+            <p><strong>📞 Phone:</strong> +919737921002</p>
+            <p><strong>📞 Phone:</strong> +917698302736</p>
+            <p><strong>✉️ Email:</strong> visit@wildcentury.com</p>
+            <p><strong>⏰ Hours:</strong> 9:00 AM - 5:00 PM</p>
+        </div>
+        <button onclick="window.location.href='home.html'">Back to Menu</button>
+    </div>
+</body>
+</html>

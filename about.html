@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About the Sanctuary</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Top Navigation Bar Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            box-sizing: border-box;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.2); /* Slight tint for readability */
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #4caf50;
+        }
+
+        .nav-login-btn {
+            border: 1px solid white;
+            padding: 8px 25px;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav-login-btn:hover {
+            background: white;
+            color: black;
+        }
+
+        /* Existing Grid Styles */
+        .content-area {
+            margin-top: 120px; /* Space for the fixed header */
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .nav-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid #2e7d32;
+            color: #1b5e20;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-card:hover {
+            background: #2e7d32;
+            color: white;
+        }
+        .logout-btn {
+            background-color: #d32f2f !important;
+            margin-top: 20px;
+            width: 100%;
+        }
+    </style>
+    <style>
+        .notes {
+            text-align: left;
+            max-height: 450px;
+            overflow-y: auto;
+            padding-right: 15px;
+        }
+        h3 {
+            color: #1b5e20;
+            border-bottom: 2px solid #2e7d32;
+            margin-top: 20px;
+            padding-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        .zone-box {
+            background: rgba(46, 125, 50, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #2e7d32;
+        }
+        strong { color: #2e7d32; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">Wild Sanctuary</a>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container" style="width: 550px; margin: 100px auto; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center;"> 
+        <h2>Sanctuary Guide & Wildlife Info</h2>
+        
+        <div class="notes">
+            <h3>📜 Our Legacy & History</h3>
+            <div class="zone-box">
+                <p>Founded in <strong>1978</strong>, Wild Sanctuary began as a small forest reserve. Today, it covers over <strong>1,500 square kilometers</strong>. Our mission is to protect endangered species while allowing humans to witness nature's beauty responsibly.</p>
+            </div>
+
+            <h3>🐆 Deep Forest Sanctuary (Zone A)</h3>
+            <div class="zone-box">
+                <p><strong>Primary Animal:</strong> Royal Bengal Tiger</p>
+                <p><strong>Details:</strong> This zone is the heart of the sanctuary. It consists of thick Sal trees. Apart from Tigers, you can find <strong>Indian Leopards</strong> and the <strong>Sloth Bear</strong> here.</p>
+            </div>
+
+            <h3>🐘 Elephant Corridor (Zone B)</h3>
+            <div class="zone-box">
+                <p><strong>Primary Animal:</strong> Asian Elephant</p>
+                <p><strong>Details:</strong> This sanctuary area is a migratory path. You will see large herds of Elephants, <strong>Spotted Deer (Chital)</strong>, and <strong>Sambar Deer</strong> grazing in the open clearings.</p>
+            </div>
+
+            <h3>🐊 Blue River Sanctuary (Zone C)</h3>
+            <div class="zone-box">
+                <p><strong>Primary Animal:</strong> Mugger Crocodile</p>
+                <p><strong>Details:</strong> The river zone is home to aquatic life. You can spot <strong>Gharials</strong>, <strong>Otters</strong>, and the rare <strong>River Dolphins</strong> near the southern bends.</p>
+            </div>
+
+            <h3>🦅 Bird Wetlands (Zone D)</h3>
+            <div class="zone-box">
+                <p><strong>Primary Animal:</strong> Great Indian Hornbill</p>
+                <p><strong>Details:</strong> A paradise for bird watchers. Info: Look for <strong>Kingfishers</strong>, <strong>Peacocks</strong>, and migratory <strong>Siberian Cranes</strong> during the winter season.</p>
+            </div>
+
+            <h3>🗓️ Best Time to Visit</h3>
+            <div class="zone-box">
+                <p><strong>Winter (Oct - Feb):</strong> Best for bird watching and pleasant safaris.</p>
+                <p><strong>Summer (Mar - June):</strong> Best for spotting Big Cats near water holes.</p>
+                <p><strong>Monsoon (July - Sept):</strong> The sanctuary remains <strong>closed</strong> for breeding season.</p>
+            </div>
+
+            <h3>🛡️ Safety Regulations</h3>
+            <ul>
+                <li><strong>No Plastic:</strong> Zero-tolerance for littering.</li>
+                <li><strong>Dress Code:</strong> Wear earthy colors (Green, Brown, Khaki) to blend in.</li>
+                <li><strong>Emergency:</strong> In case of an animal sighting, keep a distance of at least 30 meters.</li>
+                <li><strong>Flash Photography:</strong> Strictly prohibited as it agitates the animals.</li>
+            </ul>
+
+            <h3>🌱 Conservation Efforts</h3>
+            <div class="zone-box">
+                <p>Every ticket purchase contributes to our <strong>Anti-Poaching Fund</strong> and <strong>Habitat Restoration</strong> projects. We currently house 42 Tigers and 150+ Elephants.</p>
+            </div>
+        </div>
+
+        <button onclick="window.location.href='home.html'" style="width: 100%; padding: 10px; background-color: #2e7d32; color: white; border: none; border-radius: 5px; cursor: pointer; margin-top: 15px;">Back to Home</button>
+    </div>
+</body>
+</html>

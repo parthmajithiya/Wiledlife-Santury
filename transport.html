@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Transport - Wild Sanctuary</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Top Navigation Bar Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            box-sizing: border-box;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.2); /* Slight tint for readability */
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #4caf50;
+        }
+
+        .nav-login-btn {
+            border: 1px solid white;
+            padding: 8px 25px;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav-login-btn:hover {
+            background: white;
+            color: black;
+        }
+
+        /* Existing Grid Styles */
+        .content-area {
+            margin-top: 120px; /* Space for the fixed header */
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .nav-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid #2e7d32;
+            color: #1b5e20;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-card:hover {
+            background: #2e7d32;
+            color: white;
+        }
+        .logout-btn {
+            background-color: #d32f2f !important;
+            margin-top: 20px;
+            width: 100%;
+        }
+    </style>
+    
+    <style>
+        /* local styles for validation and layout */
+        .container {
+            margin-top: 150px; /* Space for fixed header */
+        }
+
+        .transport-options {
+            text-align: left;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 5px;
+            transition: 0.3s;
+            color: white;
+        }
+
+        .option-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .option-item input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .error-message {
+            color: #ff5252;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: none; /* Hidden by default */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">Wild Sanctuary</a>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Select Mode of Transport</h2>
+        <p style="color: #ddd;">How would you like to explore the sanctuary?</p>
+
+        <p id="errorMsg" class="error-message">⚠ Please select a transport mode to continue.</p>
+
+        <div class="transport-options">
+            <label class="option-item">
+                <input type="radio" name="transport" value="Safari Jeep">
+                <span>🐆 Safari Jeep (Private & Guided)</span>
+            </label>
+
+            <label class="option-item">
+                <input type="radio" name="transport" value="Common Bus">
+                <span>🚌 Common Bus (Group Tour)</span>
+            </label>
+        </div>
+
+        <button onclick="validateTransport()">Confirm & Next</button>
+    </div>
+
+    <script>
+        function validateTransport() {
+            // Get all radio buttons with name 'transport'
+            const options = document.getElementsByName('transport');
+            const error = document.getElementById('errorMsg');
+            let selectedValue = "";
+
+            // Loop through to see if any are checked
+            for (let i = 0; i < options.length; i++) {
+                if (options[i].checked) {
+                    selectedValue = options[i].value;
+                    break;
+                }
+            }
+
+            // Validation Logic
+            if (selectedValue === "") {
+                error.style.display = "block"; // Show error if nothing is selected
+            } else {
+                // Save selection for the final booking summary
+                localStorage.setItem("transportMode", selectedValue);
+                
+                // Proceed to next page
+                window.location.href = 'hotel.html';
+            }
+        }
+    </script>
+</body>
+</html>

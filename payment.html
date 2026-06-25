@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment - Wild Sanctuary</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Ensuring the background matches your screenshot */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+            background: url('https://images.unsplash.com/photo-1516426122078-c23e76319801?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+        }
+
+        /* Top Navigation Bar Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            box-sizing: border-box;
+            z-index: 1001; /* Higher than container */
+            background: rgba(0, 0, 0, 0.4); 
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        /* The Main White Box */
+        .container {
+            position: relative;
+            margin: 150px auto 50px; /* Large top margin to clear the header */
+            width: 450px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 100;
+        }
+
+        .bill-summary {
+            background: #f4f7f4;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            text-align: left;
+            border-left: 6px solid #2e7d32;
+        }
+
+        .payment-details {
+            display: none; /* Controlled by JS */
+            margin-top: 20px;
+            padding: 20px;
+            background: #fdfdfd;
+            border: 1px solid #eee;
+            border-radius: 12px;
+        }
+
+        .qr-img {
+            width: 160px;
+            height: 160px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1b5e20;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">Wild Sanctuary</a>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2 style="color: #444; margin-bottom: 5px;">Payment Mode</h2>
+        <p style="color: #777; margin-bottom: 20px;">Choose your preferred method</p>
+        
+        <div class="bill-summary">
+            <p style="margin: 0; font-size: 14px; color: #2e7d32; font-weight: bold;">Total Amount to Pay:</p>
+            <h1 id="grandTotalDisplay" style="margin: 5px 0; color: #bb4f4f; font-size: 36px;">₹0</h1>
+            <p id="billBreakdown" style="font-size: 14px; color: #666; margin: 0;">Safari for 1 member(s)</p>
+        </div>
+
+        <select id="paySelect" onchange="togglePaymentFields()">
+            <option value="">-- Choose Payment Method --</option>
+            <option value="upi">UPI / Google Pay (QR Scan)</option>
+            <option value="card">Credit / Debit Card</option>
+        </select>
+
+        <div id="upiSection" class="payment-details">
+            <p style="color: #444; font-weight: bold;">Scan the QR Code</p>
+            <img id="qrCode" src="" class="qr-img">
+            <p style="font-size: 12px; color: #888;">Merchant: Wild Sanctuary Safari</p>
+        </div>
+
+        <div id="cardSection" class="payment-details">
+            <input type="text" placeholder="Card Number (16 digits)" maxlength="16">
+            <div style="display: flex; gap: 10px;">
+                <input type="text" placeholder="MM/YY" maxlength="5">
+                <input type="password" placeholder="CVV" maxlength="3">
+            </div>
+            <input type="text" placeholder="Card Holder Name">
+        </div>
+
+        <button onclick="finalCheck()">COMPLETE PAYMENT</button>
+        <p id="error" style="color: #d32f2f; font-size: 13px; margin-top: 10px; font-weight: bold;"></p>
+    </div>
+
+    <script>
+        function updateBill() {
+            const membersStored = localStorage.getItem("totalMembers");
+            const hotelStored = localStorage.getItem("hotelSelected");
+
+            const members = parseInt(membersStored) || 1;
+            const safariPrice = 500; 
+            const hotelPrice = 1500;
+            
+            let total = members * safariPrice;
+            let breakdown = `Safari for ${members} member(s)`;
+
+            if (hotelStored === "true") {
+                total += (members * hotelPrice);
+                breakdown += ` + Hotel Stay`;
+            }
+
+            document.getElementById('grandTotalDisplay').innerText = "₹" + total;
+            document.getElementById('billBreakdown').innerText = breakdown;
+
+            // Update QR Code
+            const qrBase = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=";
+            const payData = "upi://pay?pa=wildsanctuary@bank&pn=WildSanctuary&am=" + total + "&cu=INR";
+            document.getElementById('qrCode').src = qrBase + encodeURIComponent(payData);
+        }
+
+        window.onload = updateBill;
+
+        function togglePaymentFields() {
+            const choice = document.getElementById('paySelect').value;
+            const upi = document.getElementById('upiSection');
+            const card = document.getElementById('cardSection');
+            document.getElementById('error').innerText = ""; 
+
+            // Hide all first
+            upi.style.display = "none";
+            card.style.display = "none";
+
+            // Show selected
+            if (choice === "upi") {
+                upi.style.display = "block";
+            } else if (choice === "card") {
+                card.style.display = "block";
+            }
+        }
+
+        function finalCheck() {
+            const choice = document.getElementById('paySelect').value;
+            if (choice === "") {
+                document.getElementById('error').innerText = "⚠️ Please select a payment method first!";
+            } else {
+                // Success: Clear data and move to thanks page
+                localStorage.removeItem("totalMembers");
+                localStorage.removeItem("hotelSelected");
+                window.location.href = 'thanks.html';
+            }
+        }
+    </script>
+</body>
+</html>

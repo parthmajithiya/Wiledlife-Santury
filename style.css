@@ -1,0 +1,97 @@
+body {
+    /* Background with a slightly darker overlay to make white text pop */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+    url('https://images.unsplash.com/photo-1516426122078-c23e76319801?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    /* IMPORTANT: Room for the 80px fixed header */
+    padding-top: 80px; 
+}
+
+/* Updated Navigation Bar (Add this to your CSS file) */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    box-sizing: border-box;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.3); 
+    backdrop-filter: blur(10px); /* Stronger blur for the header */
+}
+
+/* Glassmorphism Container */
+.container {
+    /* Semi-transparent dark background for a modern look */
+    background: rgba(255, 255, 255, 0.15); 
+    padding: 40px;
+    border-radius: 20px;
+    /* White border helps define the box against dark backgrounds */
+    border: 1px solid rgba(255, 255, 255, 0.3); 
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    text-align: center;
+    width: 380px;
+    backdrop-filter: blur(15px); /* Smooth frosted glass effect */
+    color: white; /* Change text color to white for readability */
+}
+
+/* Headings for the new design */
+h2, .welcome-box h1 { 
+    color: #ffffff; 
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Inputs styled to look clean inside the glass box */
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.9);
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background-color: #4caf50; /* Brighter green to match the images */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: 0.3s ease;
+    text-transform: uppercase;
+}
+
+button:hover {
+    background-color: #388e3c;
+    transform: translateY(-3px); /* Lift effect instead of scale */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.notes {
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #f0f0f0;
+}

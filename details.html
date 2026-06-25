@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Member Details - Wild Sanctuary</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Top Navigation Bar Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            box-sizing: border-box;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.2); /* Slight tint for readability */
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #4caf50;
+        }
+
+        .nav-login-btn {
+            border: 1px solid white;
+            padding: 8px 25px;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav-login-btn:hover {
+            background: white;
+            color: black;
+        }
+
+        /* Existing Grid Styles */
+        .content-area {
+            margin-top: 120px; /* Space for the fixed header */
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .nav-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid #2e7d32;
+            color: #1b5e20;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-card:hover {
+            background: #2e7d32;
+            color: white;
+        }
+        .logout-btn {
+            background-color: #d32f2f !important;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        /* Keep your existing error style if you have one, or use this inline-safe one */
+        .error-input {
+            border: 2px solid #d32f2f !important;
+            background-color: #ffebee !important;
+        }
+    </style>
+    
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">Wild Sanctuary</a>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container" style="width: 500px; margin: 150px auto; text-align: center;">
+        <h2>Member Registration</h2>
+        <p>Please provide details for all travelers:</p>
+        
+        <p id="mainErrorMessage" style="color: #d32f2f; font-weight: bold; display: none;">⚠️ All fields are required. Phone must be 10 digits.</p>
+
+        <div id="memberFormContainer">
+            </div>
+
+        <button onclick="validateAndProceed()" style="width: 100%; padding: 10px; background: #2e7d32; color: white; border: none; border-radius: 5px; cursor: pointer;">Confirm Details & Proceed</button>
+    </div>
+
+    <script>
+        window.onload = function() {
+            const total = localStorage.getItem("totalMembers") || 1;
+            const container = document.getElementById('memberFormContainer');
+            let htmlHTML = "";
+
+            for (let i = 1; i <= total; i++) {
+                htmlHTML += `
+                    <div class="member-row" style="text-align: left; border-bottom: 1px solid #ccc; padding: 15px 0;">
+                        <p style="margin: 0; color: #2e7d32; font-weight: bold;">👤 Member ${i}</p>
+                        
+                        <label style="display:block; margin-top:10px;">Full Name *</label>
+                        <input type="text" class="member-name" placeholder="Enter Full Name" style="width: 100%; padding: 8px; box-sizing: border-box;">
+                        
+                        <label style="display:block; margin-top:10px;">ID Number *</label>
+                        <input type="text" class="member-id" placeholder="Aadhar / Voter ID / Passport" style="width: 100%; padding: 8px; box-sizing: border-box;">
+                        
+                        <label style="display:block; margin-top:10px;">Phone Number *</label>
+                        <input type="tel" class="member-phone" placeholder="10-digit number" maxlength="10" style="width: 100%; padding: 8px; box-sizing: border-box;">
+                    </div>
+                `;
+            }
+            container.innerHTML = htmlHTML;
+        };
+
+        function validateAndProceed() {
+            const rows = document.querySelectorAll('.member-row');
+            const errorMessage = document.getElementById('mainErrorMessage');
+            let allValid = true;
+
+            // Regex for exactly 10 digits
+            const phoneRegex = /^[0-9]{10}$/;
+
+            rows.forEach(row => {
+                const nameInput = row.querySelector('.member-name');
+                const idInput = row.querySelector('.member-id');
+                const phoneInput = row.querySelector('.member-phone');
+
+                // Validate Name
+                if (nameInput.value.trim() === "") {
+                    nameInput.classList.add('error-input');
+                    allValid = false;
+                } else {
+                    nameInput.classList.remove('error-input');
+                }
+
+                // Validate ID
+                if (idInput.value.trim() === "") {
+                    idInput.classList.add('error-input');
+                    allValid = false;
+                } else {
+                    idInput.classList.remove('error-input');
+                }
+
+                // Validate Phone (exactly 10 digits)
+                if (!phoneRegex.test(phoneInput.value.trim())) {
+                    phoneInput.classList.add('error-input');
+                    allValid = false;
+                } else {
+                    phoneInput.classList.remove('error-input');
+                }
+            });
+
+            if (allValid) {
+                errorMessage.style.display = "none";
+                window.location.href = 'transport.html';
+            } else {
+                errorMessage.style.display = "block";
+                window.scrollTo(0, 0); // Scroll up to see the error message
+            }
+        }
+    </script>
+</body>
+</html>

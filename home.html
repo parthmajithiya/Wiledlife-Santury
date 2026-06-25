@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Navigation - Wild Sanctuary</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Top Navigation Bar Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            box-sizing: border-box;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.5); /* Darker for better contrast */
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #4caf50;
+        }
+
+        /* Content Area Alignment */
+        .content-area {
+            margin-top: 150px; /* Space for fixed header */
+            display: flex;
+            justify-content: center; /* Centers the container horizontally */
+            align-items: center;
+            text-align: center;
+        }
+
+        .container {
+            width: 500px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Centering the Booking Card */
+        .nav-grid {
+            display: flex;
+            justify-content: center; /* Centers the card inside the grid area */
+            margin-top: 20px;
+        }
+
+        .nav-card {
+            background: rgba(46, 125, 50, 0.1);
+            padding: 20px 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid #2e7d32;
+            color: #1b5e20;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block; /* Allows padding to define size */
+            min-width: 200px;
+        }
+
+        .nav-card:hover {
+            background: #2e7d32;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">Wild Sanctuary</a>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="content-area">
+        <div class="container">
+            <h2 style="color: #1b5e20;">Welcome, Guest</h2>
+            <p>Explore our services below:</p>
+
+            <div class="nav-grid">
+                <a href="index.html" class="nav-card">New Booking</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Use the guest name from localStorage if available
+        const name = localStorage.getItem("guestName") || "Guest";
+        document.getElementById("welcomeUser").innerText = "Welcome, " + name;
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

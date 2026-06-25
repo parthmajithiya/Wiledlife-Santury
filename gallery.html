@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wildlife Gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Top Navigation Bar Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            box-sizing: border-box;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #4caf50;
+        }
+
+        .container {
+            margin: 120px auto 20px; /* Centered with top margin */
+            width: 80%;
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .animal-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+            cursor: pointer; /* Added to show it is clickable */
+        }
+
+        .animal-card:hover {
+            transform: scale(1.05);
+            background: rgba(46, 125, 50, 0.3);
+        }
+
+        .gallery-container img {
+            width: 100%;
+            height: 200px; 
+            object-fit: cover;
+            display: block;
+        }
+
+        .animal-name {
+            padding: 10px;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 25px;
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">Wild Sanctuary</a>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2 style="color: white;">Sanctuary Wildlife Gallery</h2>
+        <div class="gallery-container">
+            <div class="animal-card" onclick="goToDetails('lion')">
+                <img src="royal lion.jpg" alt="Royal Lion">
+                <div class="animal-name">Royal Lion</div>
+            </div>
+
+            <div class="animal-card" onclick="goToDetails('tiger')">
+                 <img src="bengal tiger.jpg" alt="Bengal Tiger">
+                <div class="animal-name">Bengal Tiger</div>
+            </div> 
+
+            <div class="animal-card" onclick="goToDetails('elephant')">
+                <img src="Asian Elephant.jpg" alt="Asian Elephant">
+                <div class="animal-name">Asian Elephant</div>
+            </div>
+
+            <div class="animal-card" onclick="goToDetails('leopard')">
+                <img src="Leopard.jpg" alt="Leopard">                
+                <div class="animal-name">Leopard</div>
+            </div>
+
+            <div class="animal-card" onclick="goToDetails('deer')">
+                <img src="Spotted Deer.jpg" alt="Spotted Deer">                
+                <div class="animal-name">Spotted Deer</div>
+            </div>
+
+            <div class="animal-card" onclick="goToDetails('birds')">
+                <img src="Exotic Birds.jpg" alt="Exotic Birds">                
+                <div class="animal-name">Exotic Birds</div>
+            </div>
+        </div>
+        <button onclick="window.location.href='home.html'">Back to Home</button>
+    </div>
+
+    <script>
+        // This function takes the animal ID and sends it to the details page
+        function goToDetails(animalId) {
+            window.location.href = "animal-details.html?animal=" + animalId;
+        }
+    </script>
+</body>
+</html>

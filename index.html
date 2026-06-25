@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wild Sanctuary - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="container">
+        <h2>Wild Sanctuary Login</h2>
+        
+        <input type="text" id="userName" placeholder="Enter Name">
+        <input type="tel" id="userPhone" placeholder="Mobile Number (10 digits)">
+        
+        <button onclick="validateLogin()">Enter</button>
+        
+        <p id="errorMsg" style="color: red; font-size: 14px; margin-top: 10px;"></p>
+    </div>
+
+    <script>
+        function validateLogin() {
+            const name = document.getElementById('userName').value.trim();
+            const phone = document.getElementById('userPhone').value.trim();
+            const error = document.getElementById('errorMsg');
+
+            // 1. Name Validation
+            if (name === "") {
+                error.innerText = "Please enter your name.";
+                return;
+            }
+
+            // 2. Phone Validation (Must be exactly 10 digits)
+            const phonePattern = /^[0-9]{10}$/;
+            if (!phonePattern.test(phone)) {
+                error.innerText = "Please enter a valid 10-digit mobile number.";
+                return;
+            }
+
+            // 3. Optional: Save the name to show it on other pages later
+            localStorage.setItem("guestName", name);
+
+            // 4. Success: Move to home page
+            window.location.href = 'location.html';
+        }
+    </script>
+</body>
+</html>
